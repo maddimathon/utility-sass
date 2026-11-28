@@ -19,6 +19,15 @@ and this project adheres to
 <!--CHANGELOG_NEW-->
 
 
+## **0.3.3** — 2026-11-28
+
+### Added
+- New config function:
+    - config.coerce-valid-token-level()
+- New tokens var:
+    - $typography_breakpoint_hyphens
+
+
 ## **0.3.2** — 2026-11-26
 
 ### Misc. Breaking

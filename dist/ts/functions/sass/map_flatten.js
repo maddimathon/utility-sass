@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/utility-sass@0.3.3-draft
+ * @maddimathon/utility-sass@0.3.3
  * @license MIT
  */
 import Immutable from 'immutable';
