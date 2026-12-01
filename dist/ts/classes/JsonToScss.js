@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/utility-sass@0.3.3
+ * @maddimathon/utility-sass@0.3.4
  * @license MIT
  */
 import { CssColours } from './CssColours.js';

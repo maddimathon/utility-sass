@@ -1,5 +1,5 @@
 ///
-/// @package @maddimathon/utility-sass@0.3.3
+/// @package @maddimathon/utility-sass@0.3.4
 /// @since 0.1.0-pre
 ///
 
@@ -20,8 +20,9 @@
 
 ///
 /// @since 0.1.0-beta
+/// @since 0.3.4 — Made public.
 ///
-@function _breakpoint-get-override-selector(
+@function get-breakpoint-override-selector(
     $point,
     $minOrMax,
     $property,
@@ -163,6 +164,7 @@
 /// Adds in a [min|max]-[height|width] media query with the given breakpoint.
 ///
 /// @since 0.1.0-beta
+/// @since 0.3.4 — Added optional $additionalSelectors selector.
 ///
 @mixin breakpoint-minmax-range(
     $point_min,
@@ -170,28 +172,29 @@
     $property,
     $unit: 1em,
     $useWhereFallback: (not selector.parent-exists()) or
-    (string.match(#{&}, ':(where|is|has)\\(') == null)
+    (string.match(#{&}, ':(where|is|has)\\(') == null),
+    $additionalSelectors: ()
 ) {
-    $min_attribute_override: _breakpoint-get-override-selector(
+    $min_attribute_override: get-breakpoint-override-selector(
         $point: $point_min,
         $property: $property,
         $minOrMax: min,
         $toNegate: false,
     );
-    $min_attribute_override__not: _breakpoint-get-override-selector(
+    $min_attribute_override__not: get-breakpoint-override-selector(
         $point: $point_min,
         $property: $property,
         $minOrMax: max,
         $toNegate: true,
     );
 
-    $max_attribute_override: _breakpoint-get-override-selector(
+    $max_attribute_override: get-breakpoint-override-selector(
         $point: $point_max,
         $property: $property,
         $minOrMax: max,
         $toNegate: false,
     );
-    $max_attribute_override__not: _breakpoint-get-override-selector(
+    $max_attribute_override__not: get-breakpoint-override-selector(
         $point: $point_max,
         $property: $property,
         $minOrMax: min,
@@ -273,7 +276,14 @@
                 @include selector.add-root-selector(
                     ':where( #{selector.unify( $min_attribute_override, $max_attribute_override )} )'
                 ) {
-                    @content;
+                    @if selector.exists($additionalSelectors) {
+                        @at-root &,
+                            #{$additionalSelectors} {
+                            @content;
+                        }
+                    } @else {
+                        @content;
+                    }
                 }
             } @else if $min_attribute_override {
                 @include selector.add-root-selector(
@@ -281,6 +291,17 @@
                 ) {
                     @if $point_max != null {
                         @media ($property < $point_max) {
+                            @content;
+                        }
+
+                        @if selector.exists($additionalSelectors) {
+                            @at-root #{$additionalSelectors} {
+                                @content;
+                            }
+                        }
+                    } @else if selector.exists($additionalSelectors) {
+                        @at-root &,
+                            #{$additionalSelectors} {
                             @content;
                         }
                     } @else {
@@ -295,9 +316,24 @@
                         @media ($point_min <= $property) {
                             @content;
                         }
+
+                        @if selector.exists($additionalSelectors) {
+                            @at-root #{$additionalSelectors} {
+                                @content;
+                            }
+                        }
+                    } @else if selector.exists($additionalSelectors) {
+                        @at-root &,
+                            #{$additionalSelectors} {
+                            @content;
+                        }
                     } @else {
                         @content;
                     }
+                }
+            } @else if selector.exists($additionalSelectors) {
+                @at-root #{$additionalSelectors} {
+                    @content;
                 }
             }
         }
@@ -308,6 +344,7 @@
 /// Adds in a [min|max]-[height|width] media query with the given breakpoint.
 ///
 /// @since 0.1.0-beta
+/// @since 0.3.4 — Added optional $additionalSelectors selector.
 ///
 @mixin breakpoint-min-or-max(
     $point,
@@ -316,7 +353,8 @@
     $unit: 1em,
     $debug: false,
     $useWhereFallback: (not selector.parent-exists()) or
-    (string.match(#{&}, ':(where|is|has)\\(') == null)
+    (string.match(#{&}, ':(where|is|has)\\(') == null),
+    $additionalSelectors: ()
 ) {
     $input_point: $point;
 
@@ -331,7 +369,7 @@
     );
 
     @if $point != null {
-        $attribute_override: _breakpoint-get-override-selector(
+        $attribute_override: get-breakpoint-override-selector(
             $point: $input_point,
             $minOrMax: $minOrMax,
             $property: $property,
@@ -347,7 +385,7 @@
         );
 
         @if $minOrMax__opposite {
-            $attribute_override__not: _breakpoint-get-override-selector(
+            $attribute_override__not: get-breakpoint-override-selector(
                 $point: $input_point,
                 $minOrMax: $minOrMax__opposite,
                 $property: $property,
@@ -427,14 +465,33 @@
                 );
             }
 
-            @include selector.add-root-selector(
-                ':where( #{$attribute_override} )'
-            ) {
+            $_sels: list.append(
+                selector.add-root-selector(':where( #{$attribute_override} )'),
+                $additionalSelectors,
+                $separator: comma
+            );
+
+            @at-root #{$_sels} {
+                @content;
+            }
+        } @else if selector.exists($additionalSelectors) {
+            @at-root #{$additionalSelectors} {
                 @content;
             }
         }
     } @else if $minOrMax == min and $isZero {
-        @content;
+        @if selector.exists($additionalSelectors) {
+            @at-root &,
+                #{$additionalSelectors} {
+                @content;
+            }
+        } @else {
+            @content;
+        }
+    } @else if selector.exists($additionalSelectors) {
+        @at-root #{$additionalSelectors} {
+            @content;
+        }
     } @else if $debug {
         @include meta.var-dump('input $point', $input_point);
         @include meta.var-dump('parsed $point', $point);
@@ -462,21 +519,6 @@
 @mixin max-height($point, $args...) {
     @include breakpoint-min-or-max($point, 'max', 'height', $args...) {
         @content;
-    }
-}
-
-@mixin min-viewport-both($min_width, $min_height, $args...) {
-    @include breakpoint-min-or-max($min_width, 'min', 'width', $args...) {
-        @include breakpoint-min-or-max($min_height, 'min', 'height', $args...) {
-            @content;
-        }
-    }
-}
-@mixin max-viewport-both($max_width, $max_height, $args...) {
-    @include breakpoint-min-or-max($max_width, 'max', 'width', $args...) {
-        @include breakpoint-min-or-max($max_height, 'max', 'height', $args...) {
-            @content;
-        }
     }
 }
 

@@ -59,6 +59,18 @@
 
 @demo ( mixin: min-width ) {
     breakpoints {
+        /* @include min-width( 0, $additionalSelectors: ".extra-selector" ) {} */
+    }
+    @demo output {
+        breakpoints,
+        .extra-selector {
+            /* [min-width] @content; */
+        }
+    }
+}
+
+@demo ( mixin: min-width ) {
+    breakpoints {
         /* @include min-width( nav ) {} */
     }
     @demo output {
@@ -75,6 +87,22 @@
 
 @demo ( mixin: min-width ) {
     breakpoints {
+        /* @include min-width( 28, $additionalSelectors: ".extra-selector" ) {} */
+    }
+    @demo output {
+        @media (width >= 28em) {
+            breakpoints {
+                /* [min-width] @content; */
+            }
+        }
+        .extra-selector {
+            /* [min-width] @content; */
+        }
+    }
+}
+
+@demo ( mixin: min-width ) {
+    breakpoints {
         /* @include min-width( nav, $useWhereFallback: false ) {} */
     }
     @demo output {
@@ -82,6 +110,22 @@
             :where(.js__no-touch) breakpoints {
                 /* [min-width] @content; */
             }
+        }
+    }
+}
+
+@demo ( mixin: min-width ) {
+    breakpoints {
+        /* @include min-width( nav, $useWhereFallback: false, $additionalSelectors: ".extra-selector" ) {} */
+    }
+    @demo output {
+        @media (width >= 64em) {
+            :where(.js__no-touch) breakpoints {
+                /* [min-width] @content; */
+            }
+        }
+        .extra-selector {
+            /* [min-width] @content; */
         }
     }
 }
@@ -109,6 +153,17 @@
 
 @demo ( mixin: max-width ) {
     breakpoints {
+        /* @include max-width( 0, $additionalSelectors: ".extra-selector" ) {} */
+    }
+    @demo output {
+        .extra-selector {
+            /* [max-width] @content; */
+        }
+    }
+}
+
+@demo ( mixin: max-width ) {
+    breakpoints {
         /* @include max-width( nav ) {} */
     }
     @demo output {
@@ -118,6 +173,22 @@
             }
         }
         :where(.js__touch) breakpoints {
+            /* [max-width] @content; */
+        }
+    }
+}
+
+@demo ( mixin: max-width ) {
+    breakpoints {
+        /* @include max-width( 28, $additionalSelectors: ".extra-selector" ) {} */
+    }
+    @demo output {
+        @media (width < 28em) {
+            breakpoints {
+                /* [max-width] @content; */
+            }
+        }
+        .extra-selector {
             /* [max-width] @content; */
         }
     }
@@ -139,6 +210,23 @@
     }
 }
 
+@demo ( mixin: max-width ) {
+    breakpoints {
+        /* @include max-width( nav, $useWhereFallback: false, $additionalSelectors: ".extra-selector" ) {} */
+    }
+    @demo output {
+        @media (width < 64em) {
+            breakpoints {
+                /* [max-width] @content; */
+            }
+        }
+        :where(.js__touch) breakpoints,
+        .extra-selector {
+            /* [max-width] @content; */
+        }
+    }
+}
+
 @demo ( mixin: min-height ) {
     breakpoints {
         /* @include min-height( 50 ) {} */
@@ -154,10 +242,38 @@
 
 @demo ( mixin: min-height ) {
     breakpoints {
+        /* @include min-height( 50, $additionalSelectors: ".extra-selector" ) {} */
+    }
+    @demo output {
+        @media (height >= 50em) {
+            breakpoints {
+                /* [min-height] @content; */
+            }
+        }
+        .extra-selector {
+            /* [min-height] @content; */
+        }
+    }
+}
+
+@demo ( mixin: min-height ) {
+    breakpoints {
         /* @include min-height( 0 ) {} */
     }
     @demo output {
         breakpoints {
+            /* [min-height] @content; */
+        }
+    }
+}
+
+@demo ( mixin: min-height ) {
+    breakpoints {
+        /* @include min-height( 0, $additionalSelectors: ".extra-selector" ) {} */
+    }
+    @demo output {
+        breakpoints,
+        .extra-selector {
             /* [min-height] @content; */
         }
     }
@@ -178,56 +294,36 @@
 
 @demo ( mixin: max-height ) {
     breakpoints {
+        /* @include max-height( 50, $additionalSelectors: ".extra-selector" ) {} */
+    }
+    @demo output {
+        @media (height < 50em) {
+            breakpoints {
+                /* [max-height] @content; */
+            }
+        }
+        .extra-selector {
+            /* [max-height] @content; */
+        }
+    }
+}
+
+@demo ( mixin: max-height ) {
+    breakpoints {
         /* @include max-height( 0 ) {} */
     }
     @demo output {
     }
 }
 
-@demo ( mixin: min-viewport-both ) {
+@demo ( mixin: max-height ) {
     breakpoints {
-        /* @include min-viewport-both( 20, 30 ) {} */
+        /* @include max-height( 0, $additionalSelectors: ".extra-selector" ) {} */
     }
     @demo output {
-        @media (width >= 20em) and (height >= 30em) {
-            breakpoints {
-                /* [min-viewport-both] @content; */
-            }
+        .extra-selector {
+            /* [max-height] @content; */
         }
-    }
-}
-
-@demo ( mixin: min-viewport-both ) {
-    breakpoints {
-        /* @include min-viewport-both( 0, 30 ) {} */
-    }
-    @demo output {
-        @media (height >= 30em) {
-            breakpoints {
-                /* [min-viewport-both] @content; */
-            }
-        }
-    }
-}
-
-@demo ( mixin: max-viewport-both ) {
-    breakpoints {
-        /* @include max-viewport-both( 20, 30 ) {} */
-    }
-    @demo output {
-        @media (width < 20em) and (height < 30em) {
-            breakpoints {
-                /* [max-viewport-both] @content; */
-            }
-        }
-    }
-}
-
-@demo ( mixin: max-viewport-both ) {
-    breakpoints {
-        /* @include max-viewport-both( 0, 30 ) {} */
-    }
-    @demo output {
     }
 }
 
@@ -246,6 +342,22 @@
 
 @demo ( mixin: minmax-width ) {
     breakpoints {
+        /* @include minmax-width( mobile, tablet, $additionalSelectors: ".extra-selector" ) {} */
+    }
+    @demo output {
+        @media (25em <= width < 50em) {
+            breakpoints {
+                /* [minmax-width] @content; */
+            }
+        }
+        .extra-selector {
+            /* [minmax-width] @content; */
+        }
+    }
+}
+
+@demo ( mixin: minmax-width ) {
+    breakpoints {
         /* @include minmax-width( mobile, 50 ) {} */
     }
     @demo output {
@@ -253,6 +365,22 @@
             breakpoints {
                 /* [minmax-width] @content; */
             }
+        }
+    }
+}
+
+@demo ( mixin: minmax-width ) {
+    breakpoints {
+        /* @include minmax-width( mobile, 50, $additionalSelectors: ".extra-selector" ) {} */
+    }
+    @demo output {
+        @media (25em <= width < 50em) {
+            breakpoints {
+                /* [minmax-width] @content; */
+            }
+        }
+        .extra-selector {
+            /* [minmax-width] @content; */
         }
     }
 }
@@ -285,6 +413,22 @@
 
 @demo ( mixin: minmax-height ) {
     breakpoints {
+        /* @include minmax-height( 20, 35, $additionalSelectors: ".extra-selector" ) {} */
+    }
+    @demo output {
+        @media (20em <= height < 35em) {
+            breakpoints {
+                /* [minmax-height] @content; */
+            }
+        }
+        .extra-selector {
+            /* [minmax-height] @content; */
+        }
+    }
+}
+
+@demo ( mixin: minmax-height ) {
+    breakpoints {
         /* @include minmax-height( 0, 35 ) {} */
     }
     @demo output {
@@ -305,6 +449,22 @@
             breakpoints {
                 /* [minmax-height] @content; */
             }
+        }
+    }
+}
+
+@demo ( mixin: minmax-height ) {
+    breakpoints {
+        /* @include minmax-height( 20, page, $additionalSelectors: ".extra-selector" ) {} */
+    }
+    @demo output {
+        @media (20em <= height < 66.75em) {
+            breakpoints {
+                /* [minmax-height] @content; */
+            }
+        }
+        .extra-selector {
+            /* [minmax-height] @content; */
         }
     }
 }
@@ -335,6 +495,18 @@
 
 @demo ( mixin: min-width ) {
     :where(.js) breakpoints {
+        /* @include min-width( 0, $additionalSelectors: ".extra-selector" ) {} */
+    }
+    @demo output {
+        :where(.js) breakpoints,
+        .extra-selector {
+            /* [min-width] @content; */
+        }
+    }
+}
+
+@demo ( mixin: min-width ) {
+    :where(.js) breakpoints {
         /* @include min-width( nav ) {} */
     }
     @demo output {
@@ -342,6 +514,22 @@
             :where(.js):where(.js__no-touch) breakpoints {
                 /* [min-width] @content; */
             }
+        }
+    }
+}
+
+@demo ( mixin: min-width ) {
+    :where(.js) breakpoints {
+        /* @include min-width( nav, $additionalSelectors: ".extra-selector" ) {} */
+    }
+    @demo output {
+        @media (width >= 64em) {
+            :where(.js):where(.js__no-touch) breakpoints {
+                /* [min-width] @content; */
+            }
+        }
+        .extra-selector {
+            /* [min-width] @content; */
         }
     }
 }
@@ -369,6 +557,17 @@
 
 @demo ( mixin: max-width ) {
     :where(.js) breakpoints {
+        /* @include max-width( 0, $additionalSelectors: ".extra-selector" ) {} */
+    }
+    @demo output {
+        .extra-selector {
+            /* [max-width] @content; */
+        }
+    }
+}
+
+@demo ( mixin: max-width ) {
+    :where(.js) breakpoints {
         /* @include max-width( nav ) {} */
     }
     @demo output {
@@ -378,6 +577,23 @@
             }
         }
         :where(.js):where(.js__touch) breakpoints {
+            /* [max-width] @content; */
+        }
+    }
+}
+
+@demo ( mixin: max-width ) {
+    :where(.js) breakpoints {
+        /* @include max-width( nav, $additionalSelectors: ".extra-selector" ) {} */
+    }
+    @demo output {
+        @media (width < 64em) {
+            :where(.js) breakpoints {
+                /* [max-width] @content; */
+            }
+        }
+        :where(.js):where(.js__touch) breakpoints,
+        .extra-selector {
             /* [max-width] @content; */
         }
     }

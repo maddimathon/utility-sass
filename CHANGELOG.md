@@ -19,6 +19,11 @@ and this project adheres to
 <!--CHANGELOG_NEW-->
 
 
+## **0.3.4** — 2026-11-30
+
+Added optional $additionalSelectors selector to breakpoint mixins.
+
+
 ## **0.3.3** — 2026-11-28
 
 ### Added
