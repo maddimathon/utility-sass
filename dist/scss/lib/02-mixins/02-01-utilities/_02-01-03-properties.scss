@@ -1,7 +1,7 @@
 ///
 /// Utilities for printing any kind of css property.
 ///
-/// @package @maddimathon/utility-sass@0.3.4
+/// @package @maddimathon/utility-sass@0.3.5
 /// @since 0.1.0-alpha
 ///
 
@@ -466,6 +466,7 @@ $_allowAllPrefixes: (
     $onlyFallbackPrefix: config.$mx_propBackground_onlyFallbackPrefix,
     $transparentDoesNotUseVar:
         config.$mx_propBackground_transparentDoesNotUseVar,
+    $setCxProp: true,
     $setProp: true,
     $args...
 ) {
@@ -484,6 +485,8 @@ $_allowAllPrefixes: (
     @if $setPropOnly {
         background-color: $value
             #{if($important or $important_prop, '!important', '')};
+
+        $args: meta.keywords($args);
     } @else {
         @include prop(
             background-color,
@@ -494,6 +497,7 @@ $_allowAllPrefixes: (
             $important: $important,
             $important_prop: $important_prop,
             $onlyFallbackPrefix: $onlyFallbackPrefix,
+            $setCxProp: $setCxProp,
             $setProp: $setProp,
             $args...
         );

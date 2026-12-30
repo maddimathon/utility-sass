@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/utility-sass@0.3.4
+ * @maddimathon/utility-sass@0.3.5
  * @license MIT
  */
 import { OrderedMap } from 'immutable';

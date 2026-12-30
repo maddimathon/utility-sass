@@ -432,6 +432,7 @@ $_allowAllPrefixes: (#{config.$customPropertyPrefix} != #{config.$customProperty
     $important_prop: false,
     $onlyFallbackPrefix: config.$mx_propBackground_onlyFallbackPrefix,
     $transparentDoesNotUseVar: config.$mx_propBackground_transparentDoesNotUseVar,
+    $setCxProp: true,
     $setProp: true,
     $args...
 ) {
@@ -449,6 +450,8 @@ $_allowAllPrefixes: (#{config.$customPropertyPrefix} != #{config.$customProperty
 
     @if $setPropOnly {
         background-color: $value #{if($important or $important_prop, '!important', '')};
+
+        $args: meta.keywords($args);
     } @else {
         @include prop(
             background-color,
@@ -459,6 +462,7 @@ $_allowAllPrefixes: (#{config.$customPropertyPrefix} != #{config.$customProperty
             $important: $important,
             $important_prop: $important_prop,
             $onlyFallbackPrefix: $onlyFallbackPrefix,
+            $setCxProp: $setCxProp,
             $setProp: $setProp,
             $args...
         );

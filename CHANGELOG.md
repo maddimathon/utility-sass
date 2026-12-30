@@ -19,6 +19,12 @@ and this project adheres to
 <!--CHANGELOG_NEW-->
 
 
+## **0.3.5** — 2026-12-29
+
+### Fixed
+- Minor bug fix with prop-background mixin args
+
+
 ## **0.3.4** — 2026-11-30
 
 Added optional $additionalSelectors selector to breakpoint mixins.
